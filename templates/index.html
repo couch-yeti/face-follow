@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pi Face Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Pi Face Tracker</h1>
+
+      <section class="video-card">
+        <img src="{{ url_for('stream') }}" alt="Live camera stream" class="video" />
+      </section>
+
+      <section class="status-card">
+        <div class="status-row">
+          <span>Tracking:</span>
+          <strong>{{ "ON" if tracking_enabled else "OFF" }}</strong>
+        </div>
+        <div class="status-row">
+          <span>Pan:</span>
+          <strong>{{ pan_angle }}</strong>
+        </div>
+        <div class="status-row">
+          <span>Tilt:</span>
+          <strong>{{ tilt_angle }}</strong>
+        </div>
+      </section>
+
+      <section class="controls-card">
+        <h2>Manual Controls</h2>
+
+        <div class="controls-grid">
+          <div></div>
+          <a class="btn" href="{{ url_for('move', direction='up') }}">Up</a>
+          <div></div>
+
+          <a class="btn" href="{{ url_for('move', direction='left') }}">Left</a>
+          <a class="btn center" href="{{ url_for('move', direction='center') }}">Center</a>
+          <a class="btn" href="{{ url_for('move', direction='right') }}">Right</a>
+
+          <div></div>
+          <a class="btn" href="{{ url_for('move', direction='down') }}">Down</a>
+          <div></div>
+        </div>
+      </section>
+
+      <section class="controls-card">
+        <h2>Tracking</h2>
+        <div class="tracking-buttons">
+          <a class="btn on" href="{{ url_for('tracking_on') }}">Tracking On</a>
+          <a class="btn off" href="{{ url_for('tracking_off') }}">Tracking Off</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

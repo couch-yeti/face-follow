@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+}
+
+.page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+}
+
+.video-card,
+.status-card,
+.controls-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+    background: #000;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    gap: 10px;
+    justify-content: center;
+}
+
+.tracking-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #2d2d2d;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn:hover {
+    background: #3a3a3a;
+}
+
+.btn.center {
+    background: #225caa;
+}
+
+.btn.on {
+    background: #1f7a38;
+}
+
+.btn.off {
+    background: #8b2e2e;
+}
